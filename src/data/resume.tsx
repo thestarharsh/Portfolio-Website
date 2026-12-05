@@ -11,7 +11,7 @@ export const DATA = {
   description:
     "I'm a Software Engineer specializing in building scalable frontend solutions and dynamic user interfaces. I thrive on solving complex problems and creating seamless digital experiences at innovative tech startups.",
   summary:
-    "A Software Engineer (Frontend) specializing in React, with professional experience in building scalable, user-focused web applications. Currently, I work at an adtech startup, developing features used by major agencies like Hyundai, Jeep, Citroën, LimeRoad, and VW, while enhancing engagement through AI-driven solutions. I’ve also solved 1000+ coding problems and achieved notable milestones in competitive programming.",
+    "A Software Engineer (Frontend & Systems) specializing in React, Next.js, and Rust. Ex Founding Engineer at OsmosX, building adtech infrastructure at Osmos—including Campaign Review across Display, In-Store, and Offsite Ads, and the Content Cop AI Agent frontend—used by major brands like Hyundai, Jeep, Citroën, LimeRoad, and VW. Also solved 1000+ coding problems in competitive programming.",
   avatarUrl: "/myphoto.png",
   resumeUrl: "/resume.pdf",
   skills: [
@@ -96,7 +96,7 @@ export const DATA = {
       start: "May 2025",
       end: "Present",
       description:
-        "Led campaign management flow improvements for a PLG initiative and built Next.js microsites for Ashok Leyland dealers. As a founding engineer in OsmosX, built onboarding journeys for retailers to manage campaigns and reporting across marketplaces. Delivered multiple migration tracks to modernize legacy modules and improve release stability.",
+        "Ex Founding Engineer in OsmosX — built retailer onboarding journeys for marketplace campaigns and reporting. Engineered Campaign Review workflows across Display, In-Store, and Offsite Ads, and built the Content Cop AI Agent frontend surfacing automated compliance and creative findings on generated ads. Led PLG campaign management flows, built Next.js microsites for Ashok Leyland dealers, and delivered legacy module migrations.",
     },
     {
       company: "Osmos",
@@ -108,7 +108,7 @@ export const DATA = {
       start: "Jun 2024",
       end: "May 2025",
       description:
-        "Built and optimized custom audience targeting for Meta and Google campaigns used by multiple agencies. Improved used-car inventory workflows with dynamic forms and tables, and supported ad creative configuration flows for iOS and Android channels.",
+        "Optimized custom audience targeting algorithms and creative workflows for Meta and Google campaign pipelines. Built dynamic forms and tables for used-car inventory workflows and supported ad creative configuration flows for iOS and Android channels.",
     },
     {
       company: "OpenBootcamp",
@@ -132,22 +132,6 @@ export const DATA = {
       start: "2021",
       end: "2025",
       cgpa: "9.26/10"
-    },
-    {
-      school: "St. Anthony's Sr. Sec. School",
-      href: "https://sasudaipur.com",
-      degree: "Higher Secondary Certificate",
-      logoUrl: "/sas.png",
-      start: "2019",
-      end: "2021",
-    },
-    {
-      school: "St. Anthony's Sr. Sec. School",
-      href: "https://sasudaipur.com",
-      degree: "Secondary School Certificate",
-      logoUrl: "/sas.png",
-      start: "2017",
-      end: "2019",
     },
   ],
   projects: [
@@ -301,30 +285,7 @@ export const DATA = {
       video: "",
     },
   ],
-  certifications: [
-    {
-      title: "Goldman Sachs Software Engineering Simulation",
-      dates: "January 2024 - March 2024",
-      location: "Virtual",
-      description:
-        "Conducted IT security assessment at Goldman Sachs, identifying outdated password hashing vulnerabilities. Cracked weak passwords using Hashcat software and proposed stronger hashing algorithms like bcrypt or Argon2 with salting. Drafted comprehensive security recommendations and implemented actionable IT security improvements.",
-      image:
-        "https://www.pngmart.com/files/23/Goldman-Sachs-Logo-PNG-Image.png",
-      mlh: "https://s3.amazonaws.com/logged-assets/trust-badge/2019/mlh-trust-badge-2019-white.svg",
-      links: [],
-    },
-    {
-      title: "JP Morgan Chase Software Engineering Simulation",
-      dates: "January 2024 - March 2024",
-      location: "Virtual",
-      description:
-        "Configured secure development environment for Python3 and resolved repository conflicts. Built real-time financial dashboard using JPMorgan Chase Perspective library for live graph visualization. Utilized GitHub for version control and collaboration in an enterprise environment.",
-      image:
-        "https://www.pngplay.com/wp-content/uploads/3/JPMorgan-Chase-Logo-Background-PNG-Image.png",
-      mlh: "https://s3.amazonaws.com/logged-assets/trust-badge/2019/mlh-trust-badge-2019-white.svg",
-      links: [],
-    },
-  ],
+  certifications: [],
   codingProfiles: {
     leetcode: "https://leetcode.com/u/the_star_harsh/",
     geeksforgeeks: "https://auth.geeksforgeeks.org/user/talatiharsh19",

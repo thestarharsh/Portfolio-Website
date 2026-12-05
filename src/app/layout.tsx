@@ -1,16 +1,33 @@
+import { AmbientBackdrop } from "@/components/ambient-backdrop";
+import { CommandPalette } from "@/components/command-palette";
 import Navbar from "@/components/navbar";
+import { StudioProvider } from "@/components/studio-provider";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Inter as FontSans } from "next/font/google";
+import {
+  Instrument_Serif as FontSerif,
+  Inter as FontSans,
+  JetBrains_Mono as FontMono,
+} from "next/font/google";
 
 import "./globals.css";
 
 const fontSans = FontSans({
   subsets: ["latin"],
   variable: "--font-sans",
+});
+const fontMono = FontMono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+});
+const fontSerif = FontSerif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
 });
 
 export const metadata: Metadata = {
@@ -55,18 +72,26 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning data-preset="doomsday">
       <body
-        className={cn("min-h-screen bg-background font-sans antialiased", fontSans.variable)}
+        className={cn(
+          "min-h-screen bg-background font-sans antialiased",
+          fontSans.variable,
+          fontMono.variable,
+          fontSerif.variable
+        )}
       >
-        <ThemeProvider attribute="class" defaultTheme="dark">
-          <TooltipProvider delayDuration={0}>
-            <div className="pointer-events-none fixed inset-0 -z-10 bg-[linear-gradient(to_right,hsl(var(--border)/0.14)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.14)_1px,transparent_1px)] bg-[size:56px_56px] sm:bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_85%_60%_at_50%_0%,black,transparent)]" />
-            <div className="relative mx-auto flex w-full max-w-6xl flex-col px-4 pb-28 pt-8 sm:px-6 sm:pt-12 lg:px-8 lg:pt-16">
-              {children}
-            </div>
-            <Navbar />
-          </TooltipProvider>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+          <StudioProvider>
+            <TooltipProvider delayDuration={0}>
+              <AmbientBackdrop />
+              <div className="relative mx-auto flex w-full max-w-5xl flex-col px-4 pb-16 pt-4 sm:px-6 sm:pt-6 lg:px-8 lg:pt-8">
+                {children}
+              </div>
+              <Navbar />
+              <CommandPalette />
+            </TooltipProvider>
+          </StudioProvider>
         </ThemeProvider>
       </body>
     </html>

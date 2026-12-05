@@ -1,16 +1,20 @@
 import BlurFade from "@/components/magicui/blur-fade";
-import { Badge } from "@/components/ui/badge";
 import { getBlogPosts } from "@/data/blog";
 import { formatDate } from "@/lib/utils";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Clock, NotebookPen } from "lucide-react";
 import Link from "next/link";
 
 export const metadata = {
   title: "Blog",
-  description: "My thoughts on software development, life, and more.",
+  description: "Engineering notes on frontend architecture, systems, and AI tooling.",
 };
 
 const BLUR_FADE_DELAY = 0.04;
+
+function estimateReadingTime(html: string) {
+  const words = html.replace(/<[^>]+>/g, " ").trim().split(/\s+/).length;
+  return `${Math.max(1, Math.ceil(words / 220))} min read`;
+}
 
 export default async function BlogPage() {
   const posts = await getBlogPosts();
@@ -22,30 +26,42 @@ export default async function BlogPage() {
   });
 
   return (
-    <section className="space-y-8">
+    <section className="space-y-8 pb-16 pt-20 sm:pt-24">
       <BlurFade delay={BLUR_FADE_DELAY}>
-        <div className="space-y-3 rounded-3xl border border-border/60 bg-card/60 p-6 shadow-xl shadow-primary/10 backdrop-blur-sm sm:p-8">
-          <Badge className="rounded-full px-3 py-1">Writing</Badge>
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Blog</h1>
-          <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
-            Notes on frontend engineering, developer tools, and building practical products.
+        <div className="bento-surface space-y-4 p-6 sm:p-9">
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-primary">
+            <NotebookPen className="size-3.5" /> Engineering Logbook
+          </div>
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">
+            Notes &amp;{" "}
+            <span className="font-serif font-normal italic text-primary">
+              deep dives.
+            </span>
+          </h1>
+          <p className="max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
+            Essays on frontend performance, systems engineering, and building AI developer tools.
           </p>
         </div>
       </BlurFade>
 
-      <div className="grid gap-3">
+      <div className="grid gap-4">
         {sortedPosts.map((post, id) => (
           <BlurFade delay={BLUR_FADE_DELAY * 2 + id * 0.05} key={post.slug}>
             <Link href={`/blog/${post.slug}`} className="group block">
-              <div className="rounded-2xl border border-border/60 bg-card/55 p-5 shadow-lg shadow-primary/5 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10">
-                <div className="mb-2 flex items-center justify-between gap-2">
-                  <p className="text-xs text-muted-foreground">
-                    {formatDate(post.metadata.publishedAt)}
-                  </p>
-                  <ArrowUpRight className="size-4 text-muted-foreground transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <div className="bento-surface p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-muted-foreground">
+                  <div className="flex items-center gap-3">
+                    <span>{formatDate(post.metadata.publishedAt)}</span>
+                    <span className="inline-flex items-center gap-1 text-[11px]">
+                      <Clock className="size-3" /> {estimateReadingTime(post.source)}
+                    </span>
+                  </div>
+                  <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
                 </div>
-                <h2 className="text-lg font-semibold tracking-tight">{post.metadata.title}</h2>
-                <p className="mt-2 text-sm text-muted-foreground">
+                <h2 className="text-xl font-semibold tracking-tight transition-colors group-hover:text-primary">
+                  {post.metadata.title}
+                </h2>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
                   {post.metadata.summary}
                 </p>
               </div>

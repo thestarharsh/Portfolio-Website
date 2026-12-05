@@ -1,15 +1,17 @@
+"use client";
+
+import { useStudio } from "@/components/studio-provider";
 import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { cn } from "@/lib/utils";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import Markdown from "react-markdown";
+import React from "react";
+
+interface ProjectLink {
+  icon: React.ReactNode;
+  type: string;
+  href: string;
+}
 
 interface Props {
   title: string;
@@ -17,15 +19,10 @@ interface Props {
   description: string;
   dates: string;
   tags: readonly string[];
-  link?: string;
   image?: string;
   video?: string;
-  links?: readonly {
-    icon: React.ReactNode;
-    type: string;
-    href: string;
-  }[];
-  className?: string;
+  links?: readonly ProjectLink[];
+  onInspect?: () => void;
 }
 
 export function ProjectCard({
@@ -34,81 +31,129 @@ export function ProjectCard({
   description,
   dates,
   tags,
-  link,
   image,
   video,
   links,
-  className,
+  onInspect,
 }: Props) {
+  const { playTick } = useStudio();
+  const hasFooter = (links && links.length > 0) || (href && href !== "#");
+
   return (
-    <Card
-      className="group flex h-full flex-col overflow-hidden border bg-card/70 backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/20"
+    <div
+      onClick={() => {
+        playTick("click");
+        onInspect?.();
+      }}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          playTick("click");
+          onInspect?.();
+        }
+      }}
+      className="bento-surface group flex h-full cursor-pointer flex-col text-left transition-transform duration-200 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-primary/50"
     >
-      <Link
-        href={href || "#"}
-        className={cn("block cursor-pointer overflow-hidden", className)}
-      >
-        {video && (
+      {/* Preview Header with dark-mode toning so light screenshots integrate cleanly */}
+      <div className="relative h-44 w-full overflow-hidden border-b border-border/60 bg-background/80">
+        {video ? (
           <video
             src={video}
             autoPlay
             loop
             muted
             playsInline
-            className="pointer-events-none mx-auto h-40 w-full object-cover object-top" // needed because random black line at bottom of video
+            className="pointer-events-none h-full w-full object-cover object-top"
           />
-        )}
-        {image && (
-          <Image
-            src={image}
-            alt={title}
-            width={500}
-            height={300}
-            className="h-48 w-full overflow-hidden object-contain bg-muted/20 transition-all duration-300 group-hover:brightness-95"
-          />
-        )}
-      </Link>
-      <CardHeader className="pb-2">
-        <div className="space-y-1">
-          <CardTitle className="mt-1 text-base leading-tight">{title}</CardTitle>
-          <time className="font-sans text-xs text-muted-foreground">{dates}</time>
-          <div className="hidden font-sans text-xs underline print:visible">
-            {link?.replace("https://", "").replace("www.", "").replace("/", "")}
+        ) : image ? (
+          <>
+            <Image
+              src={image}
+              alt={title}
+              width={640}
+              height={360}
+              className="h-full w-full object-cover object-top brightness-[0.9] contrast-[1.04] transition-transform duration-300 group-hover:scale-[1.03] group-hover:brightness-95"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-card/75 via-transparent to-black/15" />
+          </>
+        ) : (
+          <div className="flex h-full w-full flex-col justify-between bg-[radial-gradient(circle_at_top_right,hsl(var(--primary)/0.16),transparent_65%)] p-5 font-mono">
+            <div className="flex items-center justify-between text-[10px] uppercase tracking-wider text-muted-foreground">
+              <span>Interactive Motion</span>
+              <Sparkles className="size-3.5 text-primary" />
+            </div>
+            <p className="text-sm font-semibold tracking-tight text-muted-foreground">
+              GSAP Scroll &amp; Timing Study
+            </p>
           </div>
-          <Markdown className="prose mt-2 max-w-full text-pretty font-sans text-xs text-muted-foreground dark:prose-invert">
-            {description}
-          </Markdown>
+        )}
+
+        <div className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/75 px-2.5 py-1 font-mono text-[10px] text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+          Inspect <ArrowUpRight className="size-3" />
         </div>
-      </CardHeader>
-      <CardContent className="mt-auto flex flex-col pt-0">
-        {tags && tags.length > 0 && (
-          <div className="mt-2 flex flex-wrap gap-1">
-            {tags?.map((tag) => (
-              <Badge
-                className="rounded-full px-2 py-0 text-[10px]"
-                variant="secondary"
-                key={tag}
-              >
-                {tag}
-              </Badge>
-            ))}
-          </div>
-        )}
-      </CardContent>
-      <CardFooter className="pt-2">
-        {links && links.length > 0 && (
-          <div className="flex flex-row flex-wrap items-start gap-1">
-            {links?.map((link, idx) => (
-              <Link href={link?.href} key={idx} target="_blank" rel="noreferrer">
-                <Badge key={idx} className="flex gap-2 rounded-full px-2 py-1 text-[10px]">
+      </div>
+
+      {/* Body */}
+      <div className="flex flex-1 flex-col p-5">
+        <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+          {dates}
+        </span>
+        <h3 className="mt-1 line-clamp-2 min-h-[2.75rem] text-base font-semibold leading-snug tracking-tight text-foreground transition-colors group-hover:text-primary">
+          {title}
+        </h3>
+
+        <p className="mt-2 line-clamp-3 text-xs leading-6 text-muted-foreground">
+          {description}
+        </p>
+
+        <div className="mt-4 flex flex-wrap gap-1.5 pt-2">
+          {tags.slice(0, 4).map((tag) => (
+            <Badge
+              key={tag}
+              variant="secondary"
+              className="rounded-md border border-border/60 bg-secondary/50 px-2 py-0.5 font-mono text-[10px] font-normal"
+            >
+              {tag}
+            </Badge>
+          ))}
+          {tags.length > 4 && (
+            <span className="px-1 font-mono text-[10px] text-muted-foreground">
+              +{tags.length - 4}
+            </span>
+          )}
+        </div>
+
+        {hasFooter ? (
+          <div className="mt-auto flex items-center justify-between gap-2 border-t border-border/50 pt-4">
+            <div className="flex flex-wrap gap-1.5" onClick={(e) => e.stopPropagation()}>
+              {links?.map((link, idx) => (
+                <Link
+                  key={idx}
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => playTick("click")}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-border/70 bg-background/60 px-2.5 py-1 font-mono text-[11px] text-foreground transition-colors hover:border-primary/50 hover:text-primary"
+                >
                   {link.icon}
                   {link.type}
-                </Badge>
-              </Link>
-            ))}
+                </Link>
+              ))}
+            </div>
+            {href && href !== "#" && (
+              <span className="font-mono text-[10px] text-muted-foreground group-hover:text-primary">
+                Case study →
+              </span>
+            )}
+          </div>
+        ) : (
+          <div className="mt-auto pt-4 font-mono text-[10px] text-muted-foreground group-hover:text-primary">
+            Inspect case study →
           </div>
         )}
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   );
 }

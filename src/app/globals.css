@@ -3,66 +3,95 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --background: 36 35% 97%;
-    --foreground: 220 22% 18%;
+  :root,
+  [data-preset="paper"] {
+    --background: 40 20% 97%;
+    --foreground: 222 24% 11%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 22% 18%;
+    --card-foreground: 222 24% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 22% 18%;
+    --popover-foreground: 222 24% 11%;
 
-    --primary: 42 92% 58%;
-    --primary-foreground: 220 22% 18%;
+    --primary: 142 71% 36%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 36 22% 92%;
-    --secondary-foreground: 220 22% 18%;
+    --secondary: 40 14% 92%;
+    --secondary-foreground: 222 24% 11%;
 
-    --muted: 36 22% 92%;
-    --muted-foreground: 220 14% 38%;
+    --muted: 40 14% 92%;
+    --muted-foreground: 222 10% 42%;
 
-    --accent: 199 78% 60%;
-    --accent-foreground: 220 22% 18%;
+    --accent: 142 71% 36%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 72% 52%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 36 18% 82%;
-    --input: 36 18% 82%;
-    --ring: 42 92% 58%;
+    --border: 220 13% 86%;
+    --input: 220 13% 86%;
+    --ring: 142 71% 36%;
 
-    --radius: 0.85rem;
+    --radius: 0.875rem;
   }
 
-  .dark {
-    --background: 240 9% 9%;
-    --foreground: 40 24% 96%;
+  .dark,
+  [data-preset="doomsday"] {
+    --background: 145 18% 3.5%;
+    --foreground: 140 12% 94%;
 
-    --card: 240 10% 12%;
-    --card-foreground: 40 24% 96%;
+    --card: 145 16% 6%;
+    --card-foreground: 140 12% 94%;
 
-    --popover: 240 10% 12%;
-    --popover-foreground: 40 24% 96%;
+    --popover: 145 16% 7%;
+    --popover-foreground: 140 12% 94%;
 
-    --primary: 41 95% 62%;
-    --primary-foreground: 240 9% 9%;
+    --primary: 136 62% 52%;
+    --primary-foreground: 145 45% 5%;
 
-    --secondary: 240 10% 16%;
-    --secondary-foreground: 40 24% 96%;
+    --secondary: 145 12% 11%;
+    --secondary-foreground: 140 12% 92%;
 
-    --muted: 240 10% 16%;
-    --muted-foreground: 36 18% 72%;
+    --muted: 145 12% 11%;
+    --muted-foreground: 145 8% 58%;
 
-    --accent: 195 85% 62%;
-    --accent-foreground: 240 9% 9%;
+    --accent: 148 12% 62%;
+    --accent-foreground: 145 45% 5%;
 
     --destructive: 0 74% 56%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 240 8% 20%;
-    --input: 240 8% 20%;
-    --ring: 41 95% 62%;
+    --border: 145 12% 14%;
+    --input: 145 12% 14%;
+    --ring: 136 62% 52%;
+  }
+
+  .dark[data-preset="obsidian"] {
+    --background: 228 18% 4%;
+    --foreground: 210 20% 96%;
+
+    --card: 228 16% 7%;
+    --card-foreground: 210 20% 96%;
+
+    --popover: 228 16% 8%;
+    --popover-foreground: 210 20% 96%;
+
+    --primary: 213 94% 66%;
+    --primary-foreground: 228 24% 6%;
+
+    --secondary: 226 14% 12%;
+    --secondary-foreground: 210 20% 96%;
+
+    --muted: 226 14% 12%;
+    --muted-foreground: 218 12% 62%;
+
+    --accent: 162 84% 48%;
+    --accent-foreground: 228 24% 6%;
+
+    --border: 224 14% 15%;
+    --input: 224 14% 15%;
+    --ring: 213 94% 66%;
   }
 }
 
@@ -70,56 +99,54 @@
   * {
     @apply border-border;
   }
+
   html {
-    @apply scroll-smooth;
+    @apply scroll-smooth bg-background overflow-x-hidden;
   }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
   body {
-    @apply bg-background text-foreground;
-    background-image:
-      radial-gradient(circle at top right, hsl(var(--primary) / 0.16), transparent 22%),
-      radial-gradient(circle at 14% 14%, hsl(var(--accent) / 0.10), transparent 16%),
-      linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--background)) 100%);
-    background-attachment: fixed;
+    @apply bg-background text-foreground overflow-x-hidden selection:bg-primary/20 selection:text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }
 
-@keyframes orb-float {
-  0%,
-  100% {
-    transform: translateY(0px) scale(1);
-  }
-  50% {
-    transform: translateY(-16px) scale(1.05);
-  }
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-@keyframes pulse-glow {
-  0%,
-  100% {
-    opacity: 0.5;
-  }
-  50% {
-    opacity: 0.85;
-  }
+/* Clean, fast armored card surface — no heavy GPU backdrop-blur */
+.bento-surface {
+  @apply relative overflow-hidden rounded-2xl border border-border/80 bg-card transition-colors duration-200;
+  box-shadow: 0 1px 0 0 hsl(0 0% 100% / 0.05) inset;
 }
 
-.animated-orb {
-  animation: orb-float 9s ease-in-out infinite, pulse-glow 7s ease-in-out infinite;
-  filter: blur(52px);
+.bento-surface:hover {
+  @apply border-primary/35;
 }
 
-.animated-orb-delay {
-  animation-delay: -4.2s;
+:root:not(.dark) .bento-surface {
+  box-shadow: 0 1px 2px 0 hsl(224 28% 10% / 0.05);
 }
 
-.journey-stop {
-  scroll-margin-top: 5.5rem;
+/* Subtle brushed steel gradient for display headings */
+.doom-metal-text {
+  background: linear-gradient(180deg, #ffffff 0%, #c8d3cc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-@media (min-width: 1024px) {
-  .journey-stop {
-    scroll-margin-top: 6.5rem;
-  }
+:root:not(.dark) .doom-metal-text {
+  background: none;
+  color: hsl(var(--foreground));
 }
 
 h3 code {
@@ -127,7 +154,7 @@ h3 code {
 }
 
 pre {
-  @apply !px-0 rounded-lg overflow-x-auto py-4;
+  @apply !px-0 rounded-xl overflow-x-auto py-4 border border-border/60;
 }
 
 pre [data-line] {
@@ -148,12 +175,10 @@ code[data-theme*=" "] span {
   background-color: var(--shiki-light-bg);
 }
 
-@media (prefers-color-scheme: dark) {
-  code[data-theme*=" "],
-  code[data-theme*=" "] span {
-    color: var(--shiki-dark);
-    background-color: var(--shiki-dark-bg);
-  }
+.dark code[data-theme*=" "],
+.dark code[data-theme*=" "] span {
+  color: var(--shiki-dark);
+  background-color: var(--shiki-dark-bg);
 }
 
 code[data-line-numbers] {
@@ -164,28 +189,4 @@ code[data-line-numbers] > [data-line]::before {
   counter-increment: line;
   content: counter(line);
   @apply inline-block w-4 mr-4 text-right text-gray-500;
-}
-
-code {
-  counter-reset: line;
-}
-
-code > [data-line]::before {
-  counter-increment: line;
-  content: counter(line);
-
-  /* Other styling */
-  display: inline-block;
-  width: 1rem;
-  margin-right: 2rem;
-  text-align: right;
-  color: gray;
-}
-
-code[data-line-numbers-max-digits="2"] > [data-line]::before {
-  width: 2rem;
-}
-
-code[data-line-numbers-max-digits="3"] > [data-line]::before {
-  width: 3rem;
 }
